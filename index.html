@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b5" />
+  <title>Λήξεις & Παραλαβές</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Λήξεις & Παραλαβές</h1>
+      <div class="sub">Γρήγορη καταχώρηση barcode + ημερομηνίας</div>
+    </div>
+    <div class="pill" id="netPill">offline</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Νέα Καταχώρηση</h2>
+
+      <div class="grid">
+        <label>
+          <span>Barcode</span>
+          <div class="row">
+            <input id="barcode" type="text" inputmode="numeric" placeholder="Σκανάρισμα ή πληκτρολόγηση" />
+            <button id="btnScanBarcode" class="secondary">Scan</button>
+          </div>
+        </label>
+
+        <label>
+          <span>Προϊόν (προαιρετικό)</span>
+          <input id="productName" type="text" placeholder="π.χ. Γάλα 1L" />
+        </label>
+
+        <label>
+          <span>Κατηγορία (προαιρετικό)</span>
+          <input id="category" type="text" placeholder="π.χ. Γαλακτοκομικά" />
+        </label>
+
+        <label>
+          <span>Προμηθευτής (προαιρετικό)</span>
+          <input id="supplier" type="text" placeholder="π.χ. Προμηθευτής Α" />
+        </label>
+
+        <label>
+          <span>Ημερομηνία λήξης</span>
+          <div class="row">
+            <input id="expiry" type="text" placeholder="π.χ. 14/02/2026 ή 02/2026" />
+            <button id="btnScanDate" class="secondary">OCR</button>
+          </div>
+          <div class="hint" id="expiryHint"></div>
+        </label>
+
+        <label>
+          <span>Ποσότητα (τεμ.)</span>
+          <input id="qty" type="number" inputmode="numeric" min="1" value="1" />
+        </label>
+
+        <label>
+          <span>Σημείωση (προαιρετικό)</span>
+          <input id="note" type="text" placeholder="π.χ. προσφορά, αλλοίωση, κλπ." />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="btnSave" class="primary">Αποθήκευση</button>
+        <button id="btnClear" class="ghost">Καθαρισμός</button>
+      </div>
+
+      <div class="status" id="status"></div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Λίστα (τοπικά / offline)</h2>
+        <div class="row">
+          <select id="filter">
+            <option value="all">Όλα</option>
+            <option value="exp7">Λήγουν ≤ 7 ημέρες</option>
+            <option value="exp30">Λήγουν ≤ 30 ημέρες</option>
+            <option value="expired">Ληγμένα</option>
+          </select>
+          <button id="btnSync" class="secondary">Sync</button>
+        </div>
+      </div>
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Barcode</th>
+              <th>Προϊόν</th>
+              <th>Λήξη</th>
+              <th>Τεμ.</th>
+              <th>Κατηγορία</th>
+              <th>Προμηθευτής</th>
+              <th>Κατάσταση</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="hint">Σημείωση: αυτό το MVP κρατάει καταχωρήσεις offline και συγχρονίζει στο Supabase όταν έχει internet (αν το ρυθμίσεις στο config.js).</div>
+    </section>
+
+    <section class="card">
+      <h2>Σάρωση</h2>
+      <div class="scanner">
+        <video id="video" playsinline></video>
+        <canvas id="canvas" hidden></canvas>
+        <div class="scannerBar"></div>
+      </div>
+      <div class="row">
+        <button id="btnStop" class="ghost">Σταμάτημα κάμερας</button>
+        <div class="hint" id="scanHint"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ρύθμιση Supabase (προαιρετικό)</h2>
+      <ol class="ol">
+        <li>Αντιγράφεις το <code>config.example.js</code> σε <code>config.js</code> και βάζεις <b>SUPABASE_URL</b> και <b>SUPABASE_ANON_KEY</b>.</li>
+        <li>Δες το <code>README.txt</code> για έτοιμο SQL (πίνακα) και οδηγίες.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/idb@7/build/umd.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

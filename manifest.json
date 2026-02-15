@@ -1,0 +1,15 @@
+{
+  "name": "Λήξεις & Παραλαβές",
+  "short_name": "Λήξεις",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#00c57a",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABHUlEQVR4nO3aMQ7CMBQF0I5q0wY0Qk0g5m4B0p0w0QbQk0g6m4LkqkQY8H0q+v0Qy0w8m0GQe1m7p8k0QAAAAAAAAAAAADg1pZ9cH2j3oB5g0bq8xq8c3m8v7o4m8n9qg0m8m8aYgQp4hJm0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0bW8yQm8tqg0Yv8w0m8m8b8ZQwAAAAAAAAAAAACwJwGQ0GQ2fYw0AAAAAElFTkSuQmCC",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}
